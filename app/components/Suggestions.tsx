@@ -1,6 +1,6 @@
 import { useState, forwardRef } from 'react';
 import useSWR from 'swr';
-import { Box, Paper, ClickAwayListener, Grid2 } from '@mui/material';
+import { Box, Paper, ClickAwayListener, Grid } from '@mui/material';
 
 import { fetcher } from '../utils/network';
 import { LettersState } from '@/hooks/useLetters';
@@ -62,9 +62,9 @@ const Suggestions = ({
             <Box sx={{ flexGrow: 1, height: '20vh', overflowY: 'scroll' }}>
                 <Definition word={wordForDefinition} />
 
-                <Grid2 container spacing={2}>
+                <Grid container spacing={2}>
                     {suggestions.map((suggestion) => (
-                        <Grid2
+                        <Grid
                             size={{ xs: 4, md: 2 }}
                             key={`suggestion_${suggestion}`}
                         >
@@ -73,9 +73,9 @@ const Suggestions = ({
                                 state={state}
                                 onClick={() => setWordForDefinition(suggestion)}
                             />
-                        </Grid2>
+                        </Grid>
                     ))}
-                </Grid2>
+                </Grid>
             </Box>
         </ClickAwayListener>
     );
